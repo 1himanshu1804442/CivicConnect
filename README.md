@@ -1,5 +1,7 @@
 # CivicConnect
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **An AI-Assisted Civic Issue Reporting and Accountability Platform for Indian Municipalities**
 
 *Submitted in partial fulfillment of the requirements for Bachelor of Technology in Computer Science & Engineering (AI-ML), Galgotias College of Engineering & Technology, Greater Noida (Affiliated to Dr. A.P.J. Abdul Kalam Technical University, Lucknow).*
@@ -125,6 +127,11 @@ civic-connect/
 │   │   └── routes.py           # /predict, /check-duplicate, /verify-resolution, /metrics
 │   └── tests/                  # PyTest async test suite (17/17 tests passing)
 │
+├── .github/workflows/ci.yml    # GitHub Actions CI (Maven, Vitest/Vite, PyTest)
+├── .env.example                # Environment variable template for local & prod deployments
+├── LICENSE                     # MIT License
+├── start_all.ps1               # Windows PowerShell multi-service launcher
+├── start_all.bat               # Windows CMD multi-service launcher
 └── README.md                   # Complete architectural guide & documentation
 ```
 
@@ -163,6 +170,15 @@ npm install
 npm run dev
 ```
 *Frontend URL:* `http://localhost:5173`
+
+### 5. Environment Configuration
+Copy [`.env.example`](.env.example) to `.env` (or export the variables in your shell) to switch from the default in-memory H2 database to PostgreSQL, supply a persistent `JWT_SECRET` (32+ characters), override seed account passwords (`SEED_ADMIN_PASSWORD`, `SEED_OFFICER_PASSWORD`, `SEED_CITIZEN_PASSWORD`), or point the frontend at non-local API URLs (`VITE_API_BASE_URL`, `VITE_AI_BASE_URL`).
+
+---
+
+## 📜 License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 

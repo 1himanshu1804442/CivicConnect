@@ -13,6 +13,8 @@ import axios from 'axios';
  */
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+// Allow overriding the FastAPI AI service URL via environment variable for non-local deployments
+const AI_BASE_URL = import.meta.env.VITE_AI_BASE_URL || 'http://localhost:8000';
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -390,8 +392,8 @@ export const classifyCivicImage = async (fileOrUrl, titleHint = '') => {
       formData.append('category_hint', titleHint);
     }
 
-    // Connect to FastAPI AI Microservice on Port 8000
-    const response = await axios.post('http://localhost:8000/predict', formData, {
+    // Connect to FastAPI AI Microservice (defaults to port 8000)
+    const response = await axios.post(`${AI_BASE_URL}/predict`, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
       timeout: 5000
     });
