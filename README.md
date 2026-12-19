@@ -1,5 +1,6 @@
 # CivicConnect
 
+[![CI](https://github.com/1himanshu1804442/CivicConnect/actions/workflows/ci.yml/badge.svg)](https://github.com/1himanshu1804442/CivicConnect/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **An AI-Assisted Civic Issue Reporting and Accountability Platform for Indian Municipalities**
